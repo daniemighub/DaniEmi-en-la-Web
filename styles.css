@@ -1,5 +1,17 @@
+
+/* =================================
+   FUENTES
+================================= */
+
 @font-face {
-  font-family: "NeueHaasGroteskMedium";
+  font-family: "Neue Haas Grotesk";
+  src: url("fonts/NeueHaasDisplayRoman.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Neue Haas Grotesk Medium";
   src: url("fonts/NeueHaasDisplayMedium.ttf") format("truetype");
   font-weight: 500;
   font-style: normal;
@@ -15,8 +27,8 @@
 @font-face {
   font-family: "PicNic";
   src: url("fonts/PicNic-Regular.otf") format("opentype");
- font-weight: 400;
- font-style: normal;
+  font-weight: 400;
+  font-style: normal;
 }
 
 @font-face {
@@ -26,6 +38,19 @@
   font-style: normal;
 }
 
+
+/* =================================
+   VARIABLES DE COLOR
+================================= */
+
+:root {
+  --page-bg: #010101;
+  --page-text: #EDEDED;
+  --title-color: #EDEDED;
+
+  --gradient-color: 1, 1, 1;
+  --glass-color: 1, 1, 1;
+}
 
 
 /* =================================
@@ -43,14 +68,18 @@ html {
 }
 
 body {
-  background: #010101;
-  color: #f1eee8;
+  background: var(--page-bg);
+  color: var(--page-text);
   font-family: "Neue Montreal Book", sans-serif;
   overflow-x: hidden;
+  transition:
+    background-color 1.2s ease,
+    color 1.2s ease;
 }
 
+
 /* =================================
-   FOTOGRAFÍA PRINCIPAL
+   VIDEO PRINCIPAL
 ================================= */
 
 .video-area {
@@ -60,7 +89,8 @@ body {
   height: 75vh;
   margin-left: calc(50% - 50vw);
   overflow: hidden;
-  background: #010101;
+  background: var(--page-bg);
+  transition: background-color 1.2s ease;
 }
 
 .video-area video {
@@ -74,6 +104,11 @@ body {
   display: block;
 }
 
+
+/* =================================
+   DESENFOQUE INFERIOR
+================================= */
+
 .progressive-blur-container {
   position: absolute;
   inset: auto 0 0;
@@ -81,63 +116,60 @@ body {
   overflow: hidden;
   pointer-events: none;
 }
+
 .progressive-blur-container .blur-filter {
   position: absolute;
   inset: 0;
 }
 
-/* Capas de desenfoque */
-
 .progressive-blur-container .blur-filter:nth-child(1) {
-  -webkit-backdrop-filter: blur(1px);
   backdrop-filter: blur(1px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 25%, transparent 45%);
+  -webkit-backdrop-filter: blur(1px);
   mask-image: linear-gradient(to bottom, transparent 0%, black 25%, transparent 45%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 25%, transparent 45%);
 }
 
 .progressive-blur-container .blur-filter:nth-child(2) {
-  -webkit-backdrop-filter: blur(2px);
   backdrop-filter: blur(2px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 10%, black 35%, transparent 55%);
+  -webkit-backdrop-filter: blur(2px);
   mask-image: linear-gradient(to bottom, transparent 10%, black 35%, transparent 55%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 10%, black 35%, transparent 55%);
 }
 
 .progressive-blur-container .blur-filter:nth-child(3) {
-  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 20%, black 45%, transparent 65%);
+  -webkit-backdrop-filter: blur(4px);
   mask-image: linear-gradient(to bottom, transparent 20%, black 45%, transparent 65%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 20%, black 45%, transparent 65%);
 }
 
 .progressive-blur-container .blur-filter:nth-child(4) {
-  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 30%, black 55%, transparent 75%);
+  -webkit-backdrop-filter: blur(8px);
   mask-image: linear-gradient(to bottom, transparent 30%, black 55%, transparent 75%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 30%, black 55%, transparent 75%);
 }
 
 .progressive-blur-container .blur-filter:nth-child(5) {
-  -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 40%, black 65%, transparent 85%);
+  -webkit-backdrop-filter: blur(16px);
   mask-image: linear-gradient(to bottom, transparent 40%, black 65%, transparent 85%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 40%, black 65%, transparent 85%);
 }
 
 .progressive-blur-container .blur-filter:nth-child(6) {
-  -webkit-backdrop-filter: blur(32px);
   backdrop-filter: blur(32px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 55%, black 80%);
+  -webkit-backdrop-filter: blur(32px);
   mask-image: linear-gradient(to bottom, transparent 55%, black 80%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 55%, black 80%);
 }
 
 .progressive-blur-container .blur-filter:nth-child(7) {
-  -webkit-backdrop-filter: blur(64px);
   backdrop-filter: blur(64px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 65%, black 100%);
+  -webkit-backdrop-filter: blur(64px);
   mask-image: linear-gradient(to bottom, transparent 65%, black 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 65%, black 100%);
 }
-
-/* Oscurecimiento inferior */
 
 .progressive-blur-container .gradient {
   position: absolute;
@@ -145,10 +177,12 @@ body {
   background: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(1, 1, 1, 0.35) 55%,
-    #010101 100%
+    rgba(var(--gradient-color), 0.35) 55%,
+    var(--page-bg) 100%
   );
 }
+
+
 /* =================================
    CONTENIDO
 ================================= */
@@ -165,8 +199,9 @@ body {
   gap: 15px;
 }
 
+
 /* =================================
-   TÍTULO
+   TÍTULO ANIMADO
 ================================= */
 
 .title-space {
@@ -178,6 +213,7 @@ body {
   align-self: stretch;
   display: flex;
   justify-content: center;
+  z-index: 2001;
 }
 
 .title-space h1 {
@@ -192,7 +228,9 @@ body {
   margin: 0;
   transform-origin: center top;
   will-change: transform;
+  color: var(--title-color);
 }
+
 
 /* =================================
    TEXTOS
@@ -215,6 +253,7 @@ p {
   font-family: "Neue Montreal Book", sans-serif;
   max-width: 500px;
   font-size: 15px;
+  line-height: 1.45;
   margin-left: 10px;
   margin-right: 10px;
   letter-spacing: -0.2px;
@@ -226,9 +265,18 @@ p {
   text-transform: uppercase;
 }
 
+
 /* =================================
-   SEPARADOR Y FOTOGRAFÍAS
+   SEPARADORES Y FOTOGRAFÍAS
 ================================= */
+
+.separator {
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.3;
+  margin: 25px 0;
+}
 
 .photo {
   display: block;
@@ -239,9 +287,21 @@ p {
   border-radius: 0;
 }
 
+
 /* =================================
-   CRISTAL SUPERIOR
+   SECCIONES DE COLOR
 ================================= */
+
+.color-section {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+  padding-bottom: 60px;
+}
+
 
 /* =================================
    CRISTAL SUPERIOR
@@ -261,34 +321,158 @@ body::before {
 
   background: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 0.85) 0%,
-    rgba(0, 0, 0, 0.4) 45%,
+    rgba(var(--glass-color), 0.9) 0%,
+    rgba(var(--glass-color), 0.45) 45%,
     transparent 100%
   );
 
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    black 0%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    black 0%,
-    transparent 100%
-  );
+  mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
 }
 
 body.show-top-glass::before {
   opacity: 1;
 }
+
+
+/* =================================
+   ENCABEZADO Y MENÚ
+================================= */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 61px;
+  padding: 0 24px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  z-index: 2000;
+  pointer-events: none;
+}
+
+/* =================================
+   BOTÓN DEL MENÚ
+================================= */
+
+.menu-toggle {
+  position: absolute;
+  top: 9px;
+  right: 24px;
+  width: 42px;
+  height: 42px;
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  pointer-events: none;
+  z-index: 2002;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.menu-toggle span {
+  width: 25px;
+  height: 2px;
+  background: var(--page-text);
+  transition: transform 0.3s ease;
+}
+
+/* Aparición sincronizada con el degradado */
+
+body.show-top-glass .menu-toggle,
+body.menu-open .menu-toggle {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Transformación a X */
+
+.menu-toggle.active span:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+
+.menu-toggle.active span:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+.menu-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 1998;
+
+  background: rgba(1, 1, 1, 0.45);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 32px 28px;
+  gap: 4px;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    opacity 0.35s ease,
+    visibility 0.35s ease;
+}
+
+.menu-panel.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.menu-panel a {
+  color: #EDEDED;
+  text-decoration: none;
+  font-family: "Neue Montreal Book", sans-serif;
+  font-size: clamp(20px, 5vw, 34px);
+  font-weight: 400;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(237, 237, 237, 0.2);
+}
+
+.menu-panel a:last-child {
+  border-bottom: none;
+}
+
+/* BLOQUEAR SCROLL CON EL MENÚ ABIERTO */
+
+body.menu-open {
+  overflow: hidden;
+  touch-action: none;
+}
+
+.menu-panel a {
+  display: flex;
+  align-items: left;
+  justify-content: left;
+  gap: 12px;
+}
+
+.menu-panel a i {
+  font-size: 22px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
 /* =================================
    MÓVIL
 ================================= */
 
 @media (max-width: 600px) {
+
   .video-area {
     height: 70vh;
   }
