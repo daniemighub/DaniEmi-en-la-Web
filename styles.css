@@ -279,6 +279,15 @@ p {
   text-transform: uppercase;
 }
 
+mono {
+  font-family: "DMMono Light", sans-serif;
+  max-width: 500px;
+  font-size: 15px;
+  line-height: 1.45;
+  margin-left: 10px;
+  margin-right: 10px;
+  letter-spacing: -0.2px;
+}
 
 /* =================================
    SEPARADORES Y FOTOGRAFÍAS

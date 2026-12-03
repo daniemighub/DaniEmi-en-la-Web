@@ -1,4 +1,5 @@
 
+
 /* =================================
    PÁGINA #PROYECTOS
 ================================= */
@@ -11,6 +12,7 @@ body {
 /* CONTENIDO */
 
 .hero {
+  padding-top: 55px;
   position: relative;
   min-height: 100vh;
   padding: 0 60px 60px;
@@ -20,8 +22,9 @@ body {
 /* LOGOTIPO */
 
 .title-space {
-  position: sticky;
+  position: fixed;
   top: 18px;
+  left: 0;
   z-index: 2001;
 
   width: 100%;
@@ -55,6 +58,18 @@ body {
 .menu-toggle {
   opacity: 1;
   pointer-events: auto;
+}
+
+.section-title {
+  font-family: "DrukWideHeavy", sans-serif;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  margin-right: -50px;
+  width: 100%;
+  padding-top: 200px;
+  color: var(--title-color);
 }
 
 /* MÓVIL */
