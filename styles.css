@@ -2,6 +2,12 @@
 /* =================================
    FUENTES
 ================================= */
+@font-face {
+  font-family: "DMMono Light";
+  src: url("fonts/DMMono-Light.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
 
 @font-face {
   font-family: "Neue Haas Grotesk";
@@ -72,6 +78,7 @@ body {
   color: var(--page-text);
   font-family: "Neue Montreal Book", sans-serif;
   overflow-x: hidden;
+
   transition:
     background-color 1.2s ease,
     color 1.2s ease;
@@ -90,6 +97,7 @@ body {
   margin-left: calc(50% - 50vw);
   overflow: hidden;
   background: var(--page-bg);
+
   transition: background-color 1.2s ease;
 }
 
@@ -174,6 +182,7 @@ body {
 .progressive-blur-container .gradient {
   position: absolute;
   inset: 0;
+
   background: linear-gradient(
     to bottom,
     transparent 0%,
@@ -192,6 +201,7 @@ body {
   min-height: 250vh;
   padding: 0 60px 60px;
   margin-top: -80px;
+
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -207,27 +217,31 @@ body {
 .title-space {
   position: sticky;
   top: 18px;
-  z-index: 200;
+  z-index: 2001;
+
   width: 100%;
   height: 25px;
   align-self: stretch;
+
   display: flex;
   justify-content: center;
-  z-index: 2001;
 }
 
 .title-space h1 {
   position: relative;
   width: 100%;
+
   font-family: "DrukWideHeavy", sans-serif;
   font-size: 45px;
   line-height: 0.85;
   letter-spacing: -2px;
   font-weight: 400;
   text-align: center;
+
   margin: 0;
   transform-origin: center top;
   will-change: transform;
+
   color: var(--title-color);
 }
 
@@ -295,10 +309,12 @@ p {
 .color-section {
   width: 100%;
   min-height: 100vh;
+
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 15px;
+
   padding-bottom: 60px;
 }
 
@@ -315,8 +331,10 @@ body::before {
   width: 100%;
   height: 180px;
   z-index: 90;
+
   pointer-events: none;
   opacity: 0;
+
   transition: opacity 0.5s ease;
 
   background: linear-gradient(
@@ -339,55 +357,70 @@ body.show-top-glass::before {
 
 
 /* =================================
-   ENCABEZADO Y MENÚ
+   ENCABEZADO
 ================================= */
 
 .site-header {
   position: fixed;
   top: 0;
   left: 0;
+
   width: 100%;
   height: 61px;
   padding: 0 24px;
+
   display: flex;
   justify-content: flex-end;
   align-items: center;
+
   z-index: 2000;
   pointer-events: none;
 }
 
+
 /* =================================
-   BOTÓN DEL MENÚ
+   BOTÓN HAMBURGUESA
 ================================= */
 
 .menu-toggle {
   position: absolute;
   top: 9px;
   right: 24px;
+
   width: 42px;
   height: 42px;
+
   border: none;
   background: transparent;
+
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   gap: 6px;
+
   cursor: pointer;
   pointer-events: none;
+
   z-index: 2002;
   opacity: 0;
+
   transition: opacity 0.5s ease;
 }
 
 .menu-toggle span {
+  display: block;
   width: 25px;
   height: 2px;
+
   background: var(--page-text);
-  transition: transform 0.3s ease;
+  border-radius: 2px;
+
+  transition:
+    transform 350ms cubic-bezier(.65, 0, .35, 1);
 }
 
-/* Aparición sincronizada con el degradado */
+/* Aparición del botón */
 
 body.show-top-glass .menu-toggle,
 body.menu-open .menu-toggle {
@@ -405,60 +438,97 @@ body.menu-open .menu-toggle {
   transform: translateY(-4px) rotate(-45deg);
 }
 
+
+/* =================================
+   PANEL DEL MENÚ
+================================= */
+
 .menu-panel {
   position: fixed;
   inset: 0;
-  z-index: 1998;
+  z-index: 1999;
 
-  background: rgba(1, 1, 1, 0.45);
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
 
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 32px 28px;
-  gap: 4px;
+  align-items: stretch;
+
+  padding: 80px 32px 40px;
+  overflow-y: auto;
 
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
+
+  background: rgba(1, 1, 1, 0);
+
+  -webkit-backdrop-filter: blur(0px);
+  backdrop-filter: blur(0px);
 
   transition:
-    opacity 0.35s ease,
-    visibility 0.35s ease;
+    opacity 450ms ease,
+    background 500ms ease,
+    backdrop-filter 600ms ease,
+    -webkit-backdrop-filter 600ms ease,
+    visibility 0s linear 600ms;
 }
 
 .menu-panel.open {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
+
+  background: rgba(1, 1, 1, 0.45);
+
+  -webkit-backdrop-filter: blur(25px);
+  backdrop-filter: blur(25px);
+
+  transition:
+    opacity 450ms ease,
+    background 500ms ease,
+    backdrop-filter 600ms ease,
+    -webkit-backdrop-filter 600ms ease,
+    visibility 0s;
 }
 
+
+/* =================================
+   ENLACES DEL MENÚ
+================================= */
+
 .menu-panel a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+
+  width: 100%;
+
   color: #EDEDED;
   text-decoration: none;
+
   font-family: "Neue Montreal Book", sans-serif;
   font-size: clamp(20px, 5vw, 34px);
   font-weight: 400;
+
   padding: 12px 0;
+
   border-bottom: 1px solid rgba(237, 237, 237, 0.2);
+
+  opacity: 0;
+  transform: translateY(14px);
+
+  transition:
+    opacity 400ms ease,
+    transform 500ms cubic-bezier(.22, 1, .36, 1);
 }
 
 .menu-panel a:last-child {
   border-bottom: none;
-}
-
-/* BLOQUEAR SCROLL CON EL MENÚ ABIERTO */
-
-body.menu-open {
-  overflow: hidden;
-  touch-action: none;
-}
-
-.menu-panel a {
-  display: flex;
-  align-items: left;
-  justify-content: left;
-  gap: 12px;
 }
 
 .menu-panel a i {
@@ -466,6 +536,96 @@ body.menu-open {
   line-height: 1;
   flex-shrink: 0;
 }
+
+/* Entrada de los enlaces */
+
+.menu-panel.open a {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Entrada escalonada */
+
+.menu-panel.open a:nth-child(1) {
+  transition-delay: 100ms;
+}
+
+.menu-panel.open a:nth-child(2) {
+  transition-delay: 150ms;
+}
+
+.menu-panel.open a:nth-child(3) {
+  transition-delay: 200ms;
+}
+
+.menu-panel.open a:nth-child(4) {
+  transition-delay: 250ms;
+}
+
+.menu-panel.open a:nth-child(5) {
+  transition-delay: 300ms;
+}
+
+.menu-panel.open a:nth-child(6) {
+  transition-delay: 350ms;
+}
+
+
+/* =================================
+   BLOQUEAR SCROLL CON EL MENÚ ABIERTO
+================================= */
+
+body.menu-open {
+  overflow: hidden;
+  touch-action: none;
+}
+
+
+/* =================================
+   GALERÍA FOTOGRÁFICA
+================================= */
+
+.photo-gallery {
+  width: 100%;
+  padding: 24px 0;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  grid-auto-rows: 110px;
+  gap: 8px;
+}
+
+.photo-item {
+  grid-column: span 1;
+  grid-row: span 1;
+
+  overflow: hidden;
+  background: #171717;
+}
+
+.photo-item.horizontal {
+  grid-column: span 2;
+}
+
+.photo-item.vertical {
+  grid-row: span 2;
+}
+
+.photo-item.featured {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.photo-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 
 /* =================================
    MÓVIL
@@ -490,4 +650,5 @@ body.menu-open {
   p {
     font-size: 15px;
   }
+
 }

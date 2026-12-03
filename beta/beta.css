@@ -1,0 +1,68 @@
+
+/* =================================
+   PÁGINA #PROYECTOS
+================================= */
+
+body {
+  background: var(--page-bg);
+  color: var(--page-text);
+}
+
+/* CONTENIDO */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  padding: 0 60px 60px;
+  margin-top: 0;
+}
+
+/* LOGOTIPO */
+
+.title-space {
+  position: sticky;
+  top: 18px;
+  z-index: 2001;
+
+  width: 100%;
+  height: 25px;
+
+  display: flex;
+  justify-content: center;
+}
+
+.title-space h1 {
+  position: relative;
+  width: 100%;
+
+  font-family: "DrukWideHeavy", sans-serif;
+  font-size: 45px;
+  line-height: 0.85;
+  letter-spacing: -2px;
+  font-weight: 400;
+  text-align: center;
+
+  margin: 0;
+  color: var(--title-color);
+
+  transform: scale(0.55);
+  transform-origin: center top;
+  will-change: auto;
+}
+
+/* MENÚ SUPERIOR */
+
+.menu-toggle {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* MÓVIL */
+
+@media (max-width: 600px) {
+
+  .hero {
+    padding: 0 24px 24px;
+  }
+
+}
